@@ -197,8 +197,9 @@ curves as printed in the paper and a finer grid, solved inside MRST, so its prod
 - The gas mobility inside N_C comes from the last converged step, because it depends on N_C itself.
 - Flow through boundary faces is not counted in N_C and N_T of the outermost cells.
 - The simulations are for a flat reservoir. The trapping number formula is also tested for a vertical column.
-- When the capillary number is active, thin fingers of low condensate saturation form near the well and mostly fade later.
-  Faster gas removes condensate, which lets the gas flow even faster. Their width follows the grid.
+- When the capillary number is active, thin fingers of low condensate saturation form near the well, about one cell wide,
+  so they depend on the grid. With the capillary number alone they mostly fade by the end of the run; with the larger ratio
+  some remain. The likely cause is that faster gas removes condensate, which lets the gas flow even faster.
 
 ## Cite
 D. B. Dorhjie, A. A. Gimazov and A. Cheremisin, "Mechanistic Modeling of Pseudo-Single-Phase Flow in Gas
