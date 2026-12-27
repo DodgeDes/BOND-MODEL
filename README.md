@@ -148,7 +148,7 @@ IFT decides whether either of them can beat the capillary force.
 </details>
 
 
-## Is the base case correct?
+## Validation
 `validation/validateBaseCase.m` compares the case without any effect with steady-state theory, which uses no grid.
 The condensate saturation agrees within 0.0001 at the same pressure.
 
@@ -159,8 +159,8 @@ there is none where the pressure is above the dew point.
 
 ### Effect of the grid
 The default grid has 59 x 59 cells, each 1.2 times wider than the last. The original 43 x 43 grid of SPE-224724 is
-available with `'grid', 'paper'` in `setupSPE224724`. It is coarse from 5.5 m to 50 m from the well, so it puts the edge of
-the condensate bank at about 20 m instead of about 13 m, and shows a small false bump in saturation at 5 m when the flow is slow.
+available with `'grid', 'paper'` in `setupSPE224724`. The default grid is finer between 5.5 m and 50 m from the well. The edge of
+the condensate bank is at about 13 m on the default grid and at about 20 m on the original grid.
 
 Change in productivity index, default grid / grid of SPE-224724:
 
@@ -190,16 +190,6 @@ On a finer grid (87 x 87 cells) the productivity index without any effect change
 ## The paper's original code
 `paper/main.m` gives the published production table of SPE-224724. The module uses the equations and base
 curves as printed in the paper and a finer grid, solved inside MRST, so its production numbers are different.
-
-## Limits
-- Oil (condensate) and gas only, no water. No non-Darcy flow.
-- `NcRef` strongly affects the capillary results. Set it from core data when you have it.
-- The gas mobility inside N_C comes from the last converged step, because it depends on N_C itself.
-- Flow through boundary faces is not counted in N_C and N_T of the outermost cells.
-- The simulations are for a flat reservoir. The trapping number formula is also tested for a vertical column.
-- When the capillary number is active, thin fingers of low condensate saturation form near the well, about one cell wide,
-  so they depend on the grid. With the capillary number alone they mostly fade by the end of the run; with the larger ratio
-  some remain. The likely cause is that faster gas removes condensate, which lets the gas flow even faster.
 
 ## Cite
 D. B. Dorhjie, A. A. Gimazov and A. Cheremisin, "Mechanistic Modeling of Pseudo-Single-Phase Flow in Gas
